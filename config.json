@@ -1,0 +1,17 @@
+{
+  "fichiers": {
+    "inventaire": "data/inventaire.json",
+    "scenarios": "data/scenarios.json",
+    "journaux": ["data/auth.log", "data/auth_iso.log"],
+    "incidents": "out/incidents.json",
+    "dossier_sortie": "out"
+  },
+  "regles": {
+    "R1": {"actif": true, "nb_echecs": 5, "fenetre_minutes": 10, "gravite": "MOYENNE"},
+    "R2": {"actif": true, "nb_echecs": 3, "fenetre_minutes": 10, "gravite": "HAUTE"}
+  },
+  "options": {
+    "annee_journaux": 2026,
+    "creer_incidents_automatiquement": false
+  }
+}

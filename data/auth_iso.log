@@ -1,0 +1,8 @@
+2026-11-30T08:12:50+01:00 srv-bdd sshd[2001]: Failed password for root from 203.0.113.10 port 40010 ssh2
+2026-11-30T08:13:20+01:00 srv-bdd sshd[2002]: Failed password for admin from 203.0.113.10 port 40011 ssh2
+2026-11-30T10:00:00+01:00 srv-bdd sshd[2010]: Failed password for admin from 198.51.100.7 port 42000 ssh2
+2026-11-30T10:01:00+01:00 srv-bdd sshd[2011]: Failed password for admin from 198.51.100.7 port 42001 ssh2
+2026-11-30T10:02:00+01:00 srv-bdd sshd[2012]: Failed password for admin from 198.51.100.7 port 42002 ssh2
+2026-11-30T10:03:00+01:00 srv-bdd sshd[2013]: Failed password for admin from 198.51.100.7 port 42003 ssh2
+2026-11-30T10:04:00+01:00 srv-bdd sshd[2014]: Accepted password for admin from 198.51.100.7 port 42004 ssh2
+2026-11-30T10:10:00+01:00 srv-bdd sshd[2020]: Failed password for root from

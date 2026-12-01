@@ -1,0 +1,23 @@
+[
+  {"id": "SRV-WEB-01", "nom": "srv-web", "ip": "192.168.10.10", "environnement": "production",
+   "services": [{"nom": "ssh", "port": 22, "delai": 3}, {"nom": "http", "port": 80, "delai": 2}, {"nom": "https", "port": 443, "delai": 2}]},
+  {"id": "SRV-BDD-01", "nom": "srv-bdd", "ip": "192.168.10.20", "environnement": "production",
+   "services": [{"nom": "ssh", "port": 22, "delai": 3}, {"nom": "mysql", "port": 3306, "delai": 5}]},
+  {"id": "SRV-MAIL-01", "nom": "srv-mail", "ip": "192.168.10.30", "environnement": "production",
+   "services": [{"nom": "smtp", "port": 25, "delai": 3}, {"nom": "imaps", "port": 993, "delai": 3}]},
+  {"id": "PC-TEST-01", "nom": "pc-test", "ip": "192.168.20.11", "environnement": "test",
+   "services": [{"nom": "ssh", "port": 22, "delai": 3}, {"nom": "rdp", "port": 3389, "delai": 3}]},
+  {"id": "SRV-TEST-02", "nom": "srv-recette", "ip": "192.168.20.12", "environnement": "test",
+   "services": [{"nom": "http-alt", "port": 8080, "delai": 2}]},
+
+  {"id": "SRV-WEB-01", "nom": "srv-web-copie", "ip": "192.168.10.11", "environnement": "production",
+   "services": [{"nom": "ssh", "port": 22, "delai": 3}]},
+  {"id": "SRV-FICHIERS", "nom": "srv-fichiers", "ip": "192.168.10.300", "environnement": "production",
+   "services": [{"nom": "smb", "port": 445, "delai": 3}]},
+  {"id": "SRV-APP-01", "nom": "srv-app", "ip": "192.168.10.40", "environnement": "production",
+   "services": [{"nom": "api", "port": 70000, "delai": 3}]},
+  {"id": "SRV-DNS-01", "nom": "srv-dns", "environnement": "production",
+   "services": [{"nom": "dns", "port": 53, "delai": 1}]},
+  {"id": "SRV-PREPROD", "nom": "srv-preprod", "ip": "192.168.30.5", "environnement": "preprod",
+   "services": [{"nom": "ssh", "port": 22, "delai": 3}]}
+]

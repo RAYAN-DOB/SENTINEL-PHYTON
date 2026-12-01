@@ -1,0 +1,26 @@
+=== RÉSUMÉ ASSR SENTINEL — 2026-11-30T10:09:51 ===
+
+[Services indisponibles]
+  Bilan global : 7 UP, 1 DOWN, 2 ERROR sur 10 services — disponibilité 70.0 %
+  - SRV-BDD-01 (192.168.10.20) mysql/3306 : DOWN délai dépassé (5 s)
+  - SRV-MAIL-01 (192.168.10.30) imaps/993 : ERROR certificat expiré
+  - SRV-TEST-02 (192.168.20.12) http-alt/8080 : ERROR aucun résultat dans le scénario
+
+[IP suspectes]
+  Top 3 des IP en échec : 203.0.113.10 (6 échecs), 192.0.2.50 (5 échecs), 198.51.100.7 (4 échecs)
+  IP ayant déclenché une alerte : 198.51.100.7, 203.0.113.10
+
+[Incidents ouverts : 2]
+  - INC-0001 [IN_PROGRESS] MOYENNE R1 203.0.113.10 — 5 échecs de connexion depuis 203.0.113.10 entre 08:10:00 et 08:12:50 (seuil : 5 en 10 min)
+  - INC-0002 [OPEN] HAUTE R2 198.51.100.7 — Connexion réussie sur le compte admin depuis 198.51.100.7 après 4 échecs en 10 min (seuil : 3)
+
+[Anomalies détectées]
+  - Inventaire, enregistrement 6 (id SRV-WEB-01) : identifiant dupliqué : SRV-WEB-01
+  - Inventaire, enregistrement 7 (id SRV-FICHIERS) : adresse IPv4 invalide : 192.168.10.300
+  - Inventaire, enregistrement 8 (id SRV-APP-01) : service api : port invalide (70000), attendu 1 à 65535
+  - Inventaire, enregistrement 9 (id SRV-DNS-01) : champ manquant : ip
+  - Inventaire, enregistrement 10 (id SRV-PREPROD) : environnement inconnu : preprod (attendu : production ou test)
+  - Scénarios : statut inconnu : PEUT-ETRE (attendu : UP, DOWN ou ERROR)
+  - Scénarios : date invalide : pas une date
+  - Scénarios : résultat ignoré : SRV-INCONNU port 22 absent de l'inventaire
+  - Journaux : 7 ligne(s) non reconnue(s) sur 28
