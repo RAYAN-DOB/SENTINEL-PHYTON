@@ -55,6 +55,12 @@ class TestLogs(unittest.TestCase):
         self.assertEqual(iso["compte"], "root")
         self.assertEqual(syslog["compte"], "bob")
 
+    def test_format_du_prof_garde_l_heure(self):
+        # format du auth.log fourni sur Learn : espace entre la date et l'heure
+        evt = logs.lire_ligne("2026-11-23 09:01:12 sshd: Failed password for admin from 192.168.10.15", 2026)
+        self.assertEqual(evt["date"], datetime(2026, 11, 23, 9, 1, 12))   # l'heure n'est pas perdue
+        self.assertEqual((evt["compte"], evt["ip"]), ("admin", "192.168.10.15"))
+
     def test_ligne_cassee_et_fichier_vide(self):
         self.assertIsNone(logs.lire_ligne("n'importe quoi", 2026))
         fichier = os.path.join(tempfile.mkdtemp(), "vide.log")

@@ -22,6 +22,8 @@ def lire_date(mots, annee):
             h, m, s = mots[2].split(":")
             date = datetime(annee, MOIS[mots[0]], int(mots[1]), int(h), int(m), int(s))
             return date, mots[5:]
+        if len(mots) > 1 and mots[1].count(":") == 2:   # format "2026-11-23 09:01:12 sshd: message" (logs du prof)
+            return datetime.fromisoformat(mots[0] + " " + mots[1]), mots[3:]
         date = datetime.fromisoformat(mots[0][:19])   # format "2026-12-01T10:00:05 hote sshd[..]: message"
         return date, mots[3:]
     except (ValueError, IndexError):
