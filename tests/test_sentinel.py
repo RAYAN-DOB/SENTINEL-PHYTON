@@ -90,6 +90,14 @@ class TestLogs(unittest.TestCase):
         # et dans le format syslog (bob, pas « invalid »)
         self.assertEqual(syslog["compte"], "bob")
 
+    def test_format_du_prof_garde_l_heure(self):
+        # une ligne du auth.log fourni sur Learn : un espace entre la date et l'heure
+        evt = logs.lire_ligne("2026-11-23 09:01:12 sshd: Failed password for admin from 192.168.10.15", 2026)
+        # l'heure n'est pas perdue (sinon tout tombe à 00:00 et R1 donne une fausse alerte)
+        self.assertEqual(evt["date"], datetime(2026, 11, 23, 9, 1, 12))
+        # le compte et l'IP sont bien trouvés
+        self.assertEqual((evt["compte"], evt["ip"]), ("admin", "192.168.10.15"))
+
     def test_ligne_cassee_et_fichier_vide(self):
         # une ligne qui ne veut rien dire n'est pas reconnue (None)
         self.assertIsNone(logs.lire_ligne("n'importe quoi", 2026))

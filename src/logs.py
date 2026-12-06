@@ -1,8 +1,9 @@
 """F3 - Lecture des journaux SSH et détection des attaques (règles R1 et R2).
 
-Deux formats de ligne sont acceptés :
+Trois formats de ligne sont acceptés :
   2026-12-01T10:00:05 srv-web sshd[1301]: Failed password for root from 203.0.113.10 port 51000 ssh2
   Dec  1 10:00:05 srv-web sshd[1301]: Failed password for root from 203.0.113.10 port 51000 ssh2
+  2026-11-23 09:01:12 sshd: Failed password for admin from 192.168.10.15   (logs fournis sur Learn)
 """
 # FONCTIONNALITÉ F3 : lire les journaux SSH, garder pour chaque connexion la date,
 # le compte et l'IP, compter les échecs, et repérer les attaques avec 2 règles :
@@ -36,6 +37,12 @@ def lire_date(mots, annee):
             date = datetime(annee, MOIS[mots[0]], int(mots[1]), int(h), int(m), int(s))
             # le message commence au 6e mot
             return date, mots[5:]
+        # 2e mot = une heure "09:01:12" -> format des logs du prof : "2026-11-23 09:01:12 sshd: message"
+        if len(mots) > 1 and mots[1].count(":") == 2:
+            # on recolle la date et l'heure pour ne pas perdre l'heure
+            date = datetime.fromisoformat(mots[0] + " " + mots[1])
+            # le message commence au 4e mot (après "sshd:")
+            return date, mots[3:]
         # sinon format ISO : "2026-12-01T10:00:05 hote sshd[..]: message"
         date = datetime.fromisoformat(mots[0][:19])
         # le message commence au 4e mot

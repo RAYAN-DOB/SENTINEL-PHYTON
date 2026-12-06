@@ -17,7 +17,7 @@ Python 3.11 ou plus. Rien à installer : seulement la bibliothèque standard. Pa
 python main.py                         # menu
 python main.py tout                    # tout faire d'un coup
 python main.py --config config_test.json tout   # autres seuils, sans changer le code
-python -m unittest -v                  # lancer les 15 tests
+python -m unittest -v                  # lancer les 16 tests
 ```
 Sous Linux ou macOS, écrire `python3` au lieu de `python`.
 
@@ -59,5 +59,5 @@ src/supervision.py F2 supervision
 src/logs.py        F3 lecture des logs + règles R1 et R2
 src/incidents.py   F4/F5 alertes, incidents, sauvegarde
 src/rapports.py    F5 rapports
-tests/             15 tests automatiques
+tests/             16 tests automatiques
 ```
