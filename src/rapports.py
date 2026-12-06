@@ -8,6 +8,7 @@ from src.fichiers import ecrire_json
 def exporter_csv(resultats, chemin):
     os.makedirs(os.path.dirname(chemin) or ".", exist_ok=True)
     with open(chemin, "w", encoding="utf-8", newline="") as f:
+        # ";" pour qu'Excel en français ouvre le fichier en colonnes
         writer = csv.writer(f, delimiter=";")
         writer.writerow(["machine", "ip", "service", "port", "statut"])
         for r in resultats:
@@ -22,6 +23,7 @@ def resume(resultats, top_ip, donnees, anomalies):
     """Construit le résumé texte affiché en console et écrit dans resume.txt."""
     lignes = ["===== RÉSUMÉ ASSR SENTINEL ====="]
 
+    # 4 parties : services KO, IP suspectes, incidents ouverts, anomalies
     lignes.append("Services indisponibles :")
     ko = [r for r in resultats if r["statut"] != "UP"]
     for r in ko:

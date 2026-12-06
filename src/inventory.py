@@ -1,11 +1,13 @@
 """F1 - Inventaire : charger les machines et rejeter celles qui sont invalides."""
 from src.fichiers import ErreurFichier, lire_json
 
+# les 5 informations obligatoires d'une machine
 CHAMPS = ["id", "nom", "ip", "environnement", "services"]
 
 
 def ip_valide(ip):
     """Vrai si ip ressemble à 4 nombres entre 0 et 255 séparés par des points."""
+    # "10.0.0.1" -> ["10", "0", "0", "1"] : il faut 4 nombres entre 0 et 255
     morceaux = str(ip).split(".")
     if len(morceaux) != 4:
         return False
@@ -24,6 +26,7 @@ def verifier_machine(machine, ids_vus):
     """Renvoie None si la machine est correcte, sinon un texte qui explique le problème."""
     if not isinstance(machine, dict):
         return "ce n'est pas une machine { ... }"
+    # on vérifie dans l'ordre ; au premier problème, on renvoie la raison
     for champ in CHAMPS:
         if champ not in machine or machine[champ] in ("", None):
             return "champ manquant : " + champ
@@ -40,6 +43,7 @@ def verifier_machine(machine, ids_vus):
             return f"port invalide pour {service.get('nom')} : {service.get('port')}"
         if "nom" not in service or "delai" not in service:
             return "service incomplet (nom, port et delai obligatoires)"
+    # aucun problème trouvé
     return None
 
 
@@ -50,13 +54,14 @@ def charger_inventaire(chemin):
         raise ErreurFichier("l'inventaire doit être une liste [ ... ] de machines")
     valides = []
     anomalies = []
-    ids_vus = []
+    ids_vus = []          # ids déjà acceptés, pour repérer les doublons
     for machine in machines:
         probleme = verifier_machine(machine, ids_vus)
         if probleme is None:
             valides.append(machine)
             ids_vus.append(machine["id"])
         else:
+            # machine fausse : mise de côté avec la raison, et on continue
             anomalies.append(f"machine {machine.get('id', '?') if isinstance(machine, dict) else '?'} rejetée : {probleme}")
     return valides, anomalies
 

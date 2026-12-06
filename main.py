@@ -11,11 +11,15 @@ import sys
 from src import incidents, inventory, logs, rapports, supervision
 from src.fichiers import ErreurFichier, charger_config
 
+# Le menu : on tape un chiffre et il appelle le bon module de src/.
+# Seul ce fichier affiche et demande ; les modules ne font que calculer.
+
 # Tout ce que le programme garde en mémoire pendant qu'il tourne
 etat = {"machines": [], "anomalies": [], "resultats": [], "evenements": []}
 
 
 def option_inventaire(config):
+    # MENU 1 : charger et vérifier l'inventaire
     machines, anomalies = inventory.charger_inventaire(config["inventaire"])
     etat["machines"] = machines
     etat["anomalies"] = anomalies
@@ -29,6 +33,7 @@ def option_inventaire(config):
 
 
 def option_supervision(config):
+    # MENU 2 : supervision simulée (charge l'inventaire si besoin)
     if not etat["machines"]:
         option_inventaire(config)
     resultats, anomalies = supervision.superviser(etat["machines"], config["scenarios"])
@@ -46,6 +51,7 @@ def option_supervision(config):
 
 
 def option_logs(config):
+    # MENU 3 : lire les logs, appliquer R1 et R2, enregistrer les nouvelles alertes
     evenements, stats = logs.analyser_fichiers(config["logs"], config["annee_logs"])
     etat["evenements"] = evenements
     print("\nAnalyse des logs SSH :")
@@ -60,6 +66,7 @@ def option_logs(config):
     print("  Échecs par compte :", logs.echecs_par(evenements, "compte"))
     print("  Top 3 IP :", logs.top3_ip(evenements))
 
+    # les seuils viennent de config.json
     r1, r2 = config["regles"]["R1"], config["regles"]["R2"]
     alertes = logs.regle_r1(evenements, r1["seuil"], r1["minutes"])
     alertes += logs.regle_r2(evenements, r2["seuil"], r2["minutes"])
@@ -76,6 +83,7 @@ def option_logs(config):
 
 
 def option_incidents(config):
+    # MENU 4 : lister, voir, changer le statut, transformer une alerte en incident
     donnees = incidents.charger(config["incidents"])
     while True:
         print("\n-- Incidents --  1. Lister   2. Voir   3. Changer statut   4. Alerte -> incident   0. Retour")
@@ -111,11 +119,13 @@ def option_incidents(config):
                 return
             else:
                 print("  Choix invalide")
+        # action interdite (incident inconnu, saut d'étape) : refusée, on continue
         except ValueError as e:
             print("  [REFUSÉ]", e)
 
 
 def option_rapports(config):
+    # MENU 5 : écrire les 3 rapports dans out/
     dossier = config["sortie"]
     donnees = incidents.charger(config["incidents"])
     rapports.exporter_csv(etat["resultats"], os.path.join(dossier, "supervision.csv"))
@@ -128,6 +138,7 @@ def option_rapports(config):
 
 
 def menu(config):
+    # chiffre tapé -> fonction à lancer
     options = {"1": option_inventaire, "2": option_supervision, "3": option_logs,
                "4": option_incidents, "5": option_rapports}
     while True:
@@ -146,11 +157,13 @@ def menu(config):
             continue
         try:
             options[choix](config)
+        # fichier manquant ou cassé : message, et le menu continue
         except ErreurFichier as e:
             print("[ERREUR]", e)
 
 
 def main():
+    # options : --config pour une autre configuration, "tout" pour tout lancer
     parser = argparse.ArgumentParser(description="ASSR Sentinel")
     parser.add_argument("--config", default="config.json", help="fichier de configuration")
     parser.add_argument("action", nargs="?", default="menu", choices=["menu", "tout"])

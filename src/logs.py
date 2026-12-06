@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 
 from src.inventory import ip_valide
 
+# le format syslog écrit le mois en anglais : on le traduit en numéro
 MOIS = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
         "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}
 
@@ -40,6 +41,7 @@ def mot_apres(mots, repere):
 def lire_ligne(ligne, annee):
     """Transforme une ligne en événement {date, compte, ip, type}.
     Renvoie "AUTRE" pour une ligne sshd sans intérêt, None pour une ligne non reconnue."""
+    # on coupe la ligne en mots, puis on lit la date
     mots = ligne.split()
     resultat = lire_date(mots, annee)
     if resultat is None:
@@ -48,6 +50,7 @@ def lire_ligne(ligne, annee):
     if not message:
         return None
 
+    # "Failed" = échec, "Accepted" = succès, le reste ne nous intéresse pas
     if message[0] == "Failed":
         type_evt = "ECHEC"
     elif message[0] == "Accepted":
@@ -55,6 +58,7 @@ def lire_ligne(ligne, annee):
     else:
         return "AUTRE"           # ex : "Connection closed", "Invalid user" (pas compté comme échec)
 
+    # le compte est le mot après "for", l'IP est le mot après "from"
     compte = mot_apres(message, "for")
     if compte == "invalid":      # "Failed password for invalid user bob" -> le compte est bob
         compte = mot_apres(message, "user")
@@ -73,6 +77,7 @@ def analyser_fichiers(chemins, annee):
     stats = {"lignes": 0, "evenements": 0, "non_reconnues": 0, "doublons": 0, "introuvables": []}
 
     for chemin in chemins:
+        # fichier absent : noté, et on passe au suivant sans planter
         if not os.path.isfile(chemin):
             stats["introuvables"].append(chemin)
             continue
@@ -117,6 +122,7 @@ def top3_ip(evenements):
 def regle_r1(evenements, seuil, minutes):
     """R1 : une IP fait au moins 'seuil' échecs en 'minutes' minutes."""
     fenetre = timedelta(minutes=minutes)
+    # on range les dates d'échec par IP
     dates_par_ip = {}
     for e in evenements:
         if e["type"] == "ECHEC":
@@ -129,8 +135,10 @@ def regle_r1(evenements, seuil, minutes):
         for debut in dates:
             if fin_derniere_alerte is not None and debut <= fin_derniere_alerte:
                 continue                    # déjà dans une rafale signalée : pas de 2e alerte
+            # échecs de cette IP entre "debut" et "debut + M minutes"
             dans_fenetre = [d for d in dates if debut <= d <= debut + fenetre]
             if len(dans_fenetre) >= seuil:
+                # id = règle + IP + date : la même attaque garde le même id (pas de doublon)
                 alertes.append({
                     "id": f"R1-{ip}-{debut:%Y%m%d%H%M%S}",
                     "regle": "R1", "date": str(debut), "ip": ip, "gravite": "MOYENNE",
@@ -147,6 +155,7 @@ def regle_r2(evenements, seuil, minutes):
     for succes in evenements:
         if succes["type"] != "SUCCES":
             continue
+        # échecs du même compte et de la même IP dans les M minutes avant ce succès
         echecs_avant = [e for e in evenements
                         if e["type"] == "ECHEC"
                         and e["compte"] == succes["compte"] and e["ip"] == succes["ip"]

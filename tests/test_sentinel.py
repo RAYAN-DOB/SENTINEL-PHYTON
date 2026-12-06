@@ -7,6 +7,8 @@ from datetime import datetime
 
 from src import incidents, inventory, logs, supervision
 
+# Chaque test appelle une vraie fonction du projet et vérifie son résultat.
+
 
 def echec(heure, ip="1.2.3.4", compte="root"):
     """Fabrique un événement 'échec' le 1er décembre 2026 à l'heure donnée (ex : "10:05")."""
@@ -17,6 +19,7 @@ def succes(heure, ip="1.2.3.4", compte="root"):
     return {"date": datetime.fromisoformat("2026-12-01T" + heure), "ip": ip, "compte": compte, "type": "SUCCES"}
 
 
+# ---------- Inventaire (Ayman) ----------
 class TestInventaire(unittest.TestCase):
     def test_ip(self):
         self.assertTrue(inventory.ip_valide("192.168.1.10"))
@@ -36,6 +39,7 @@ class TestInventaire(unittest.TestCase):
         self.assertIn("nom", inventory.verifier_machine(sans_nom, []))
 
 
+# ---------- Supervision (Ayman) ----------
 class TestSupervision(unittest.TestCase):
     def test_bilan_vide_sans_division_par_zero(self):
         self.assertEqual(supervision.bilan([])["disponibilite"], 0)
@@ -48,6 +52,7 @@ class TestSupervision(unittest.TestCase):
         self.assertEqual(supervision.chercher_statut(scenarios, machine, 80), "ERROR")
 
 
+# ---------- Logs SSH (Farhan) ----------
 class TestLogs(unittest.TestCase):
     def test_deux_formats(self):
         iso = logs.lire_ligne("2026-12-01T10:00:00 srv sshd[1]: Failed password for root from 1.2.3.4 port 1 ssh2", 2026)
@@ -67,6 +72,7 @@ class TestLogs(unittest.TestCase):
         self.assertEqual(len(logs.regle_r1(evts, seuil=5, minutes=10)), 1)
 
     def test_r1_hors_fenetre_pas_d_alerte(self):
+        # 5 échecs espacés de 6 min : jamais 5 dans 10 min -> aucune alerte
         evts = [echec("10:00"), echec("10:06"), echec("10:12"), echec("10:18"), echec("10:24")]
         self.assertEqual(logs.regle_r1(evts, seuil=5, minutes=10), [])
 
@@ -79,6 +85,7 @@ class TestLogs(unittest.TestCase):
         self.assertEqual(logs.regle_r2(evts, seuil=3, minutes=10), [])
 
 
+# ---------- Incidents (Dheeran) ----------
 class TestIncidents(unittest.TestCase):
     def setUp(self):
         self.donnees = {"alertes": {}, "incidents": {}}

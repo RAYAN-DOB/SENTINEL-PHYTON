@@ -9,7 +9,7 @@ from datetime import datetime
 
 from src.fichiers import ecrire_json, lire_json
 
-# statut actuel -> statut suivant autorisé
+# statut actuel -> le SEUL statut suivant autorisé (pas de saut d'étape)
 TRANSITIONS = {"OPEN": "IN_PROGRESS", "IN_PROGRESS": "RESOLVED"}
 
 
@@ -19,6 +19,7 @@ def maintenant():
 
 def charger(chemin):
     """Relit les alertes et incidents. Fichier absent = on démarre vide."""
+    # premier lancement : pas encore de fichier, on démarre vide
     if not os.path.isfile(chemin):
         return {"alertes": {}, "incidents": {}}
     return lire_json(chemin)    # si le JSON est cassé : erreur, et on n'écrase rien
@@ -33,6 +34,7 @@ def ajouter_alertes(donnees, alertes):
     Une alerte a toujours le même id pour les mêmes événements : pas de doublon."""
     nouvelles = 0
     for alerte in alertes:
+        # alerte déjà connue (même id) -> ignorée : pas de doublon
         if alerte["id"] not in donnees["alertes"]:
             alerte["incident"] = None
             donnees["alertes"][alerte["id"]] = alerte
@@ -45,9 +47,11 @@ def creer_incident(donnees, id_alerte):
     if id_alerte not in donnees["alertes"]:
         raise ValueError("alerte inconnue : " + id_alerte)
     alerte = donnees["alertes"][id_alerte]
+    # une alerte ne peut créer qu'un seul incident
     if alerte["incident"] is not None:
         raise ValueError("cette alerte a déjà l'incident " + alerte["incident"])
 
+    # INC-001, INC-002... ; un incident commence toujours en OPEN
     numero = len(donnees["incidents"]) + 1
     id_incident = f"INC-{numero:03d}"
     date = maintenant()
@@ -72,8 +76,10 @@ def changer_statut(donnees, id_incident, nouveau):
         raise ValueError("incident inconnu : " + id_incident)
     incident = donnees["incidents"][id_incident]
     actuel = incident["statut"]
+    # le nouveau statut doit être celui autorisé par TRANSITIONS (ex : OPEN -> RESOLVED refusé)
     if TRANSITIONS.get(actuel) != nouveau:
         raise ValueError(f"transition interdite : {actuel} -> {nouveau}")
+    # on change le statut, la date de modification et l'historique
     date = maintenant()
     incident["statut"] = nouveau
     incident["modification"] = date

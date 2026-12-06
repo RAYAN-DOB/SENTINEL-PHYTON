@@ -15,12 +15,14 @@ def scenario_valide(s):
 
 def chercher_statut(scenarios, machine, port):
     """Statut le plus récent pour cette machine et ce port, ou ERROR si rien trouvé."""
+    # on garde le résultat le plus récent pour cette machine et ce port
     trouve = None
     for s in scenarios:
         if s["machine"] == machine["id"] and s["port"] == port:
             # les dates ISO se comparent comme du texte : la plus grande = la plus récente
             if trouve is None or s["date"] > trouve["date"]:
                 trouve = s
+    # aucun résultat : on ne peut pas dire que le service marche
     if trouve is None:
         return "ERROR"
     return trouve["statut"]
@@ -30,11 +32,13 @@ def superviser(machines, chemin_scenarios):
     """Renvoie (resultats, anomalies) : un résultat par service de chaque machine."""
     scenarios = []
     anomalies = []
+    # un scénario invalide est ignoré et noté, sans bloquer les autres
     for s in lire_json(chemin_scenarios):
         if scenario_valide(s):
             scenarios.append(s)
         else:
             anomalies.append(f"scénario ignoré (date ou statut invalide) : {s}")
+    # un résultat par service de chaque machine
     resultats = []
     for machine in machines:
         for service in machine["services"]:
