@@ -1,0 +1,4 @@
+__pycache__/
+data/incidents.json
+out/incidents_test.json
+out/

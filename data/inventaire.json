@@ -1,0 +1,10 @@
+[
+  {"id": "M01", "nom": "srv-web", "ip": "10.10.0.10", "environnement": "production", "services": [{"nom": "ssh", "port": 22, "delai": 3}, {"nom": "http", "port": 80, "delai": 2}, {"nom": "https", "port": 443, "delai": 2}]},
+  {"id": "M02", "nom": "srv-bdd", "ip": "10.10.0.20", "environnement": "production", "services": [{"nom": "ssh", "port": 22, "delai": 3}, {"nom": "mysql", "port": 3306, "delai": 2}]},
+  {"id": "M03", "nom": "srv-test", "ip": "10.20.0.30", "environnement": "test", "services": [{"nom": "ssh", "port": 22, "delai": 3}, {"nom": "http", "port": 8080, "delai": 2}]},
+  {"id": "M04", "nom": "poste-admin", "ip": "10.20.0.40", "environnement": "test", "services": [{"nom": "rdp", "port": 3389, "delai": 2}]},
+  {"id": "M02", "nom": "srv-doublon", "ip": "10.10.0.21", "environnement": "production", "services": [{"nom": "ssh", "port": 22, "delai": 3}]},
+  {"id": "M05", "nom": "srv-ip-fausse", "ip": "300.10.0.5", "environnement": "production", "services": [{"nom": "ssh", "port": 22, "delai": 3}]},
+  {"id": "M06", "nom": "srv-port-faux", "ip": "10.10.0.60", "environnement": "test", "services": [{"nom": "web", "port": 70000, "delai": 2}]},
+  {"id": "M07", "ip": "10.10.0.70", "environnement": "test", "services": [{"nom": "ssh", "port": 22, "delai": 3}]}
+]

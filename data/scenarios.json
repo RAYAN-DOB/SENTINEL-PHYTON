@@ -1,0 +1,11 @@
+[
+  {"date": "2026-12-01T09:00:00", "machine": "M01", "port": 22,   "statut": "UP"},
+  {"date": "2026-12-01T09:00:00", "machine": "M01", "port": 80,   "statut": "UP"},
+  {"date": "2026-12-01T09:00:00", "machine": "M01", "port": 443,  "statut": "UP"},
+  {"date": "2026-12-01T10:00:00", "machine": "M01", "port": 443,  "statut": "DOWN"},
+  {"date": "2026-12-01T09:00:00", "machine": "M02", "port": 22,   "statut": "UP"},
+  {"date": "2026-12-01T09:00:00", "machine": "M02", "port": 3306, "statut": "ERROR"},
+  {"date": "2026-12-01T09:00:00", "machine": "M03", "port": 22, "statut": "UP"},
+  {"date": "2026-12-01T09:00:00", "machine": "M04", "port": 3389, "statut": "PEUT-ETRE"},
+  {"date": "pas-une-date",        "machine": "M04", "port": 3389, "statut": "UP"}
+]
