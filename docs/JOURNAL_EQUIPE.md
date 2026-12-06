@@ -1,50 +1,34 @@
 # Journal d'équipe — ASSR Sentinel
 
-> ⚠️ **À compléter par l'équipe.** Ce journal doit refléter ce que VOUS avez réellement fait. Remplacez les *[crochets]*, supprimez ce qui ne s'est pas passé, ajoutez vos vraies difficultés.
+> ⚠️ À COMPLÉTER PAR L'ÉQUIPE avec ce qui s'est vraiment passé. Le cahier des charges demande un journal honnête : ne laissez pas ce modèle tel quel.
 
 ## Équipe et répartition
+| Membre | Rôle principal | Modules | Tests | Partie présentée à l'oral |
+|---|---|---|---|---|
+| Ayman | Élève 1 — Inventaire & supervision | `inventory.py`, `supervision.py` | tests inventaire, supervision | Diapo 3 |
+| Dheeran | Élève 2 — Incidents & rapports | `incidents.py`, `rapports.py` | tests incidents | Diapo 5 |
+| Farhan AHMEAD | Élève 3 — Journaux & détection | `logs.py` | tests logs | Diapo 4 |
+| Rayan | Élève 4 — Menu, config, tests | `main.py`, `fichiers.py`, `config.json` | lancement des tests, plan de tests | Diapos 1, 2, 6 |
 
-| Membre | Responsabilité principale | Fichiers | Autres contributions |
-|---|---|---|---|
-| Élève 1 | Inventaire (F1) et supervision (F2) | `src/inventory.py`, `src/supervision.py`, `data/inventaire.*`, `data/scenarios.json` | README, plan de tests, tests `test_inventaire.py` / `test_supervision.py` |
-| Élève 2 | Incidents (F4), rapports et sauvegarde (F5), menu (F6) | `main.py`, `src/incidents.py`, `src/rapports.py`, `config.json` | diapos, tests `test_incidents.py` |
-| Élève 3 | Journaux SSH et détection R1/R2 (F3) | `src/logs.py`, `data/*.log` | documentation technique, tests `test_logs.py` |
-| Tous | — | `src/outils.py` | intégration, relecture croisée, répétition |
+*(Adaptez la répartition à la réalité.)*
 
 ## Jalons
-
-| Jalon | Date prévue | Date réelle | Résultat | Commentaire |
-|---|---|---|---|---|
-| J1–J2 Conception (formats, contrat d'interface) | 25/11 | *[ ]* | *[fait / partiel]* | |
-| J3–J5 Premier prototype (inventaire, simulation, lecture logs, menu) | 28/11 | *[ ]* | | |
-| J6–J8 Détection et incidents (R1/R2, sauvegarde, exports) | 01/12 | *[ ]* | | |
-| J9–J11 Intégration (cas limites, données inédites, tests) | 04/12 | *[ ]* | | |
-| J12–J14 Livraison (README, doc, répétition) | 06/12 | *[ ]* | | |
-| Soutenance | 07/12 | 07/12 | | |
-
-## Difficultés rencontrées et solutions
-
-| Date | Difficulté | Solution | Qui |
+| Date | Jalon | Fait | Commentaire |
 |---|---|---|---|
-| *[ ]* | *Ex : les lignes de log sont dans le désordre et réparties sur 2 fichiers* | *Tri de tous les événements par date avant la détection* | *[ ]* |
-| *[ ]* | *Ex : relancer l'analyse recréait les mêmes alertes* | *Identifiant d'alerte calculé à partir de la règle, de l'IP et de la date (empreinte SHA-1)* | *[ ]* |
-| *[ ]* | *Ex : le format syslog n'a pas d'année* | *Année lue dans config.json (`annee_journaux`)* | *[ ]* |
-| *[ ]* | *[à compléter]* | | |
+| J1–J2 | Conception, formats de données | ☐ | |
+| J3–J5 | Prototype : inventaire, simulation, lecture logs, menu | ☐ | |
+| J6–J8 | R1/R2, sauvegarde JSON, exports | ☐ | |
+| J9–J11 | Intégration, tests, données inédites | ☐ | |
+| J12–J14 | README, doc, répétition | ☐ | |
 
-## Réunions
+## Difficultés rencontrées (exemples à adapter)
+- Fenêtre temporelle de R1 : comment éviter 3 alertes pour la même rafale → on saute la rafale après une alerte.
+- Lignes de logs dans le désordre → tri par date avant la détection.
+- Doublons d'incidents au 2e lancement → identifiant d'alerte calculé depuis son contenu.
+- Format syslog sans année → année dans la configuration.
 
-| Date | Présents | Décisions |
-|---|---|---|
-| *[ ]* | *[ ]* | *[ ]* |
+## Contributions individuelles
+*(Chacun écrit 3–4 lignes : ce qu'il a fait, ce qu'il a appris, ce qu'il a vérifié.)*
 
-## Contributions (à remplir honnêtement)
-
-| Membre | Ce que j'ai fait moi-même | Ce que j'ai repris / adapté (IA, camarade) | Partie que je sais expliquer |
-|---|---|---|---|
-| Élève 1 | *[ ]* | *[ ]* | *[ ]* |
-| Élève 2 | *[ ]* | *[ ]* | *[ ]* |
-| Élève 3 | *[ ]* | *[ ]* | *[ ]* |
-
-## Utilisation des outils d'IA
-
-Voir `docs/ANNEXE_IA.md`.
+## Utilisation de l'IA
+Voir `ANNEXE_IA.md`.

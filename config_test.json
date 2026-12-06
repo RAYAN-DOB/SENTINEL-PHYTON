@@ -1,0 +1,12 @@
+{
+  "inventaire": "data/inventaire.json",
+  "scenarios": "data/scenarios.json",
+  "logs": ["data/auth.log", "data/auth_syslog.log", "data/vide.log"],
+  "incidents": "out/incidents_test.json",
+  "sortie": "out",
+  "annee_logs": 2026,
+  "regles": {
+    "R1": {"seuil": 3, "minutes": 15},
+    "R2": {"seuil": 2, "minutes": 5}
+  }
+}

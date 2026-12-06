@@ -1,17 +1,11 @@
-{
-  "resultats": [
-    {"date": "2026-11-30T09:00:00", "machine": "SRV-WEB-01", "port": 22,   "statut": "UP"},
-    {"date": "2026-11-30T09:00:00", "machine": "SRV-WEB-01", "port": 80,   "statut": "DOWN",  "message": "connexion refusée"},
-    {"date": "2026-11-30T09:05:00", "machine": "SRV-WEB-01", "port": 80,   "statut": "UP",    "message": "service redémarré"},
-    {"date": "2026-11-30T09:00:00", "machine": "SRV-WEB-01", "port": 443,  "statut": "UP"},
-    {"date": "2026-11-30T09:00:00", "machine": "SRV-BDD-01", "port": 22,   "statut": "UP"},
-    {"date": "2026-11-30T09:00:00", "machine": "SRV-BDD-01", "port": 3306, "statut": "DOWN",  "message": "délai dépassé (5 s)"},
-    {"date": "2026-11-30T09:00:00", "machine": "SRV-MAIL-01", "port": 25,  "statut": "UP"},
-    {"date": "2026-11-30T09:00:00", "machine": "SRV-MAIL-01", "port": 993, "statut": "ERROR", "message": "certificat expiré"},
-    {"date": "2026-11-30T09:00:00", "machine": "PC-TEST-01", "port": 22,   "statut": "UP"},
-    {"date": "2026-11-30T09:00:00", "machine": "PC-TEST-01", "port": 3389, "statut": "UP"},
-    {"date": "2026-11-30T09:00:00", "machine": "SRV-INCONNU", "port": 22,  "statut": "UP"},
-    {"date": "2026-11-30T09:00:00", "machine": "PC-TEST-01", "port": 22,   "statut": "PEUT-ETRE"},
-    {"date": "pas une date",        "machine": "SRV-BDD-01", "port": 22,   "statut": "UP"}
-  ]
-}
+[
+  {"date": "2026-12-01T09:00:00", "machine": "M01", "port": 22,   "statut": "UP"},
+  {"date": "2026-12-01T09:00:00", "machine": "M01", "port": 80,   "statut": "UP"},
+  {"date": "2026-12-01T09:00:00", "machine": "M01", "port": 443,  "statut": "UP"},
+  {"date": "2026-12-01T10:00:00", "machine": "M01", "port": 443,  "statut": "DOWN"},
+  {"date": "2026-12-01T09:00:00", "machine": "M02", "port": 22,   "statut": "UP"},
+  {"date": "2026-12-01T09:00:00", "machine": "M02", "port": 3306, "statut": "ERROR"},
+  {"date": "2026-12-01T09:00:00", "machine": "M03", "port": 22, "statut": "UP"},
+  {"date": "2026-12-01T09:00:00", "machine": "M04", "port": 3389, "statut": "PEUT-ETRE"},
+  {"date": "pas-une-date",        "machine": "M04", "port": 3389, "statut": "UP"}
+]

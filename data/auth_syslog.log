@@ -1,0 +1,7 @@
+Dec  2 08:00:00 srv-bdd sshd[700]: Failed password for root from 203.0.113.99 port 50000 ssh2
+Dec  2 08:00:40 srv-bdd sshd[701]: Failed password for root from 203.0.113.99 port 50001 ssh2
+Dec  2 08:01:20 srv-bdd sshd[702]: Failed password for root from 203.0.113.99 port 50002 ssh2
+Dec  2 08:02:00 srv-bdd sshd[703]: Failed password for root from 203.0.113.99 port 50003 ssh2
+Dec  2 08:02:30 srv-bdd sshd[704]: Accepted password for root from 203.0.113.99 port 50004 ssh2
+Dec  2 09:30:00 srv-bdd sshd[710]: Accepted publickey for admin from 10.10.0.5 port 50100 ssh2
+Foo 99 12:00:00 srv-bdd sshd[711]: Failed password for root from 203.0.113.99 port 1 ssh2

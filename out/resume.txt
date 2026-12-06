@@ -1,0 +1,21 @@
+===== RÉSUMÉ ASSR SENTINEL =====
+Services indisponibles :
+  - srv-web https:443 -> DOWN
+  - srv-bdd mysql:3306 -> ERROR
+  - srv-test http:8080 -> ERROR
+  - poste-admin rdp:3389 -> ERROR
+IP suspectes (top 3 des échecs) :
+  - 203.0.113.10 : 6 échecs
+  - 192.0.2.50 : 5 échecs
+  - 203.0.113.99 : 4 échecs
+Incidents non résolus :
+  - INC-001 [OPEN] CRITIQUE : connexion réussie sur deploy après 3 échecs en 10 min
+  - INC-002 [OPEN] CRITIQUE : connexion réussie sur root après 4 échecs en 10 min
+Anomalies :
+  - machine M02 rejetée : identifiant dupliqué : M02
+  - machine M05 rejetée : adresse IP invalide : 300.10.0.5
+  - machine M06 rejetée : port invalide pour web : 70000
+  - machine M07 rejetée : champ manquant : nom
+  - scénario ignoré (date ou statut invalide) : {'date': '2026-12-01T09:00:00', 'machine': 'M04', 'port': 3389, 'statut': 'PEUT-ETRE'}
+  - scénario ignoré (date ou statut invalide) : {'date': 'pas-une-date', 'machine': 'M04', 'port': 3389, 'statut': 'UP'}
+  - 4 ligne(s) de logs non reconnue(s)

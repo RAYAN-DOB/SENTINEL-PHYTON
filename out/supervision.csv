@@ -1,0 +1,9 @@
+machine;ip;service;port;statut
+srv-web;10.10.0.10;ssh;22;UP
+srv-web;10.10.0.10;http;80;UP
+srv-web;10.10.0.10;https;443;DOWN
+srv-bdd;10.10.0.20;ssh;22;UP
+srv-bdd;10.10.0.20;mysql;3306;ERROR
+srv-test;10.20.0.30;ssh;22;UP
+srv-test;10.20.0.30;http;8080;ERROR
+poste-admin;10.20.0.40;rdp;3389;ERROR

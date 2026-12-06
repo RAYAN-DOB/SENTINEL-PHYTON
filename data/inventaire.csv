@@ -1,6 +1,0 @@
-id;nom;ip;environnement;services
-SRV-WEB-01;srv-web;192.168.10.10;production;ssh:22:3|http:80:2|https:443:2
-SRV-BDD-01;srv-bdd;192.168.10.20;production;ssh:22:3|mysql:3306:5
-PC-TEST-01;pc-test;192.168.20.11;test;ssh:22:3|rdp:3389:3
-SRV-ERREUR;srv-erreur;10.0.0.256;test;ssh:22:3
-SRV-PORT;srv-port;10.0.0.7;test;web:99999:2

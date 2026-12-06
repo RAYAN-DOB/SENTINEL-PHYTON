@@ -1,4 +1,3 @@
 __pycache__/
-*.pyc
-out/*
-!out/exemples/
+data/incidents.json
+out/incidents_test.json

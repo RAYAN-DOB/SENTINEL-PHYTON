@@ -1,0 +1,59 @@
+{
+  "alertes": {
+    "R1-203.0.113.10-20261201100005": {
+      "id": "R1-203.0.113.10-20261201100005",
+      "regle": "R1",
+      "date": "2026-12-01 10:00:05",
+      "ip": "203.0.113.10",
+      "gravite": "MOYENNE",
+      "description": "6 échecs depuis 203.0.113.10 en 10 min",
+      "incident": null
+    },
+    "R2-198.51.100.7-deploy-20261201140300": {
+      "id": "R2-198.51.100.7-deploy-20261201140300",
+      "regle": "R2",
+      "date": "2026-12-01 14:03:00",
+      "ip": "198.51.100.7",
+      "gravite": "CRITIQUE",
+      "description": "connexion réussie sur deploy après 3 échecs en 10 min",
+      "incident": "INC-001"
+    },
+    "R2-203.0.113.99-root-20261202080230": {
+      "id": "R2-203.0.113.99-root-20261202080230",
+      "regle": "R2",
+      "date": "2026-12-02 08:02:30",
+      "ip": "203.0.113.99",
+      "gravite": "CRITIQUE",
+      "description": "connexion réussie sur root après 4 échecs en 10 min",
+      "incident": "INC-002"
+    }
+  },
+  "incidents": {
+    "INC-001": {
+      "id": "INC-001",
+      "alerte": "R2-198.51.100.7-deploy-20261201140300",
+      "ip": "198.51.100.7",
+      "gravite": "CRITIQUE",
+      "description": "connexion réussie sur deploy après 3 échecs en 10 min",
+      "statut": "OPEN",
+      "creation": "2026-12-06 15:39:45",
+      "modification": "2026-12-06 15:39:45",
+      "historique": [
+        "2026-12-06 15:39:45 : création (OPEN)"
+      ]
+    },
+    "INC-002": {
+      "id": "INC-002",
+      "alerte": "R2-203.0.113.99-root-20261202080230",
+      "ip": "203.0.113.99",
+      "gravite": "CRITIQUE",
+      "description": "connexion réussie sur root après 4 échecs en 10 min",
+      "statut": "OPEN",
+      "creation": "2026-12-06 15:39:45",
+      "modification": "2026-12-06 15:39:45",
+      "historique": [
+        "2026-12-06 15:39:45 : création (OPEN)"
+      ]
+    }
+  }
+}
